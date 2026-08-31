@@ -1,6 +1,6 @@
 .form-field.rating .rating-stars{
   display: flex;
-  gap: .25rem;
+  gap: .25em;
 }
 
 .form-field.rating .rating-stars > input { display: none; } 
@@ -8,8 +8,8 @@
 .form-field.rating .rating-stars span { 
   color: var(--formsjs-disabled-color);
   display: block;
-  width: 2rem; 
-  height: 2rem 
+  width: 2em; 
+  height: 2em 
 }
 
 .form-field.rating .rating-stars span .full {

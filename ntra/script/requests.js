@@ -64,7 +64,10 @@ export default function Requests() {
         }
      ]
     });
-    window.addEventListener("load", function () {
+    let wired = false;
+    window.addEventListener("page:shown", function (e) {
+      if (e.detail !== "requests" || wired) return;
+      wired = true;
       document.getElementById("requests-submit-button").disabled = true;
       document.getElementById("request-form").setAttribute("enctype","multipart/form-data");
       document.getElementById("request-form").classList.add("pure-form","pure-form-stacked");
@@ -77,7 +80,7 @@ export default function Requests() {
         }
       });
       let offspring = document.getElementById("request-form").childNodes;
-      van.add(offspring[offspring.length - 2],captcha);
+      document.getElementById("request-form").insertBefore(captcha, document.getElementById("requests-submit-button").parentNode);
     });
     return requestForm;
 }

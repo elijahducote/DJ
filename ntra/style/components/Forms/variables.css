@@ -1,14 +1,10 @@
 html {
-    --formsjs-primary-color: rgb(0, 119, 255);
-    --formsjs-primary-focus-color: rgb(0 100 220);
+    --formsjs-primary-color: #5CC8AA;
+    --formsjs-primary-focus-color: #4FB394;
     --formsjs-error-color: rgb(178,34,34);
     --formsjs-disabled-color: rgb(97, 97, 97);
     --formsjs-disabled-focus-color: rgb(150, 150, 150);
-    --formsjs-background-color: rgb(0, 0, 0);
-    --formsjs-border-radius: .5em;
+    --formsjs-background-color: #000;
+    --formsjs-border-radius: .125em;
     --formsjs-border-width: 0;
-}
-
-html.dark{
-    --formsjs-background-color: rgb(62, 62, 62);
 }

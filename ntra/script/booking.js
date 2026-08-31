@@ -238,7 +238,10 @@ export default function Booking() {
         },*/
         ]
     });
-    window.addEventListener("load", function () {
+    let wired = false;
+    window.addEventListener("page:shown", function (e) {
+      if (e.detail !== "booking" || wired) return;
+      wired = true;
       document.getElementById("submit-button").disabled = true;
       document.getElementById("form").setAttribute("enctype","multipart/form-data");
       document.getElementById("form").classList.add("pure-form","pure-form-stacked");
@@ -259,7 +262,7 @@ export default function Booking() {
         }
       });
       let offspring = document.getElementById("form").childNodes;
-      van.add(offspring[offspring.length- 2],captcha);
+      document.getElementById("form").insertBefore(captcha, document.getElementById("submit-button").parentNode);
     });
     return bookingForm;
 }

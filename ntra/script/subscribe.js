@@ -48,7 +48,10 @@ export default function Subscribe() {
         }
      ]
     });
-    window.addEventListener("load", function () {
+    let wired = false;
+    window.addEventListener("page:shown", function (e) {
+      if (e.detail !== "subscribe" || wired) return;
+      wired = true;
       document.getElementById("subscribe-submit-button").disabled = true;
       document.getElementById("subscribe-form").setAttribute("enctype","multipart/form-data");
       document.getElementById("subscribe-form").classList.add("pure-form","pure-form-stacked");
@@ -61,7 +64,7 @@ export default function Subscribe() {
         }
       });
       let offspring = document.getElementById("subscribe-form").childNodes;
-      van.add(offspring[offspring.length - 2],captcha);
+      document.getElementById("subscribe-form").insertBefore(captcha, document.getElementById("subscribe-submit-button").parentNode);
     });
     return form;
 }

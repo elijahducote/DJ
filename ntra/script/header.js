@@ -10,13 +10,16 @@ isCancelled = false;
 const desktopBg = window.matchMedia("(min-width: 772px) and (orientation: landscape)"),
 pickBg = () => desktopBg.matches ? `./cdn/media/img/bg-desktop.png` : `./cdn/media/img/bg-mobile.png`;
 
+let activeTab = window.location.pathname.substring(1) || "home";
+let musicExternallyActive = false;
 
 export function updateNavIcons(pathSwap) {
-  let currentPath = window.location.pathname.substring(1) || "home";
-  const navIcons = document.querySelectorAll("h2 .letter-icon");
+  if (pathSwap !== undefined && pathSwap !== "music") musicExternallyActive = false;
+  if (pathSwap !== undefined) activeTab = pathSwap;
+  else activeTab = window.location.pathname.substring(1) || "home";
+  const currentPath = activeTab,
+  navIcons = document.querySelectorAll("h2 .letter-icon");
 
-  if (pathSwap) currentPath = pathSwap;
-  
   navIcons.forEach(icon => {
     const parentSection = icon.parentElement,
     dataLink = parentSection.dataset.link || "/",
@@ -33,6 +36,23 @@ export function updateNavIcons(pathSwap) {
   });
 }
 
+window.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") revertNavOnReturn();
+});
+window.addEventListener("pageshow", () => revertNavOnReturn());
+
+function revertNavOnReturn() {
+  if (!musicExternallyActive) return;
+  setTimeout(() => {
+    if (!musicExternallyActive) return;
+    updateNavIcons("music");
+    setTimeout(() => {
+      musicExternallyActive = false;
+      updateNavIcons();
+    }, 400);
+  }, 0);
+}
+
 function TopNav(nav) {
   itR8R = 0;
   const iconname = ["HOME","BOOK","NOTE","SERVICE","MUSIC"];
@@ -42,11 +62,11 @@ function TopNav(nav) {
     let path = ["/","booking","playlists","payment","music"][itR8R],
     section = htm([htm("","img",{class:"letter-icon",src:`./cdn/media/img/svg/${iconname[itR8R]}.svg`})],"h2",{class:"nav-top-section","data-link":path, style:`user-select: none;`});
     section.addEventListener("click", function() {
-      if (window.isNavigating) return;
       let curPath = window.location.pathname.substring(1) || "home";
       let lnk = this.dataset.link;
       if ((lnk === "/" ? "home" : lnk) === curPath) return;
-      if (lnk === "music") { updateNavIcons("music"); window.open("https://evwave.org","_blank","noopener,noreferrer"); return; }
+      if (lnk === "music") { musicExternallyActive = true; updateNavIcons("music"); window.open("https://evwave.org","_blank","noopener,noreferrer"); return; }
+      if (window.isNavigating) return;
       if (lnk.charCodeAt(0) === 47) history.pushState({ page: "home" }, "Home", "/");
       else history.pushState({ page: lnk }, capCase(lnk), `/${lnk}`);
       window.dispatchEvent(window.docState);
@@ -86,7 +106,7 @@ function Menu(dropdown) {
       let lnk = this.dataset.link;
       if ((lnk === "/" ? "home" : lnk) === curPath) return;
       exit.dispatchEvent(window.docContact);
-      if (lnk === "music") { updateNavIcons("music"); window.open("https://evwave.org","_blank","noopener,noreferrer"); return; }
+      if (lnk === "music") { musicExternallyActive = true; updateNavIcons("music"); window.open("https://evwave.org","_blank","noopener,noreferrer"); return; }
       if (window.isNavigating) return;
       if (lnk.charCodeAt(0) === 47) history.pushState({ page: "home" }, "Home", "/");
       else history.pushState({ page: lnk }, capCase(lnk), `/${lnk}`);
@@ -160,7 +180,6 @@ export function Header(item) {
   async function collapser() {
     if (window.isNavigating) return;
     if (isCancelled) {
-      console.log("Transition End","\n");
       isCancelled = false;
       return;
     }
@@ -183,8 +202,6 @@ export function Header(item) {
 
   
   drawer.addEventListener("click", (e) => {
-    console.log("Entered","\n");
-
     if (e.target.classList.contains("aloft")) {
 
       e.target.classList.add("aloft-b");
@@ -210,9 +227,6 @@ export function Header(item) {
   });
 
   drawer.addEventListener("touchend", (e) => {
-    console.log("Entered","\n");
-    
-
     if (e.target.classList.contains("aloft")) {
 
       /*e.target.addEventListener("touchend", (e) => {
@@ -240,7 +254,6 @@ export function Header(item) {
 
   drawer.addEventListener("transitioncancel", () => {
     isCancelled = true;
-    console.log("Cancelled","\n");
   });
   drawer.addEventListener("mouseenter", (e) => {
     if (menutab.style.opacity !== "1") e.target.addEventListener("transitionend",collapser,{once:true});

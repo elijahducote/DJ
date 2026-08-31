@@ -86,7 +86,7 @@ export async function createPDF(data,signaturePad) {
   let yPosition = height - margin;
   
   // Title
-  page1.drawText('DJ PERFORMANCE AGREEMENT', {
+  page1.drawText('DJ Ev PERFORMANCE AGREEMENT', {
     x: margin,
     y: yPosition,
     font: timesRomanFont,
@@ -152,7 +152,7 @@ export async function createPDF(data,signaturePad) {
   - Total Fee: The total fee for the DJ's services is ${totalFee} USD.
   - Retainer: A non-refundable retainer of 50% of the total fee, amounting to ${retainerAmount} USD, is due upon signing this Agreement to secure the DJ's services for the event date.
   - Balance: The remaining balance of ${balanceAmount} USD is due ${dueDate}.
-  - Payment Method: Payments shall be made via ${paymentMethod}.
+  - Payment Method: Payments shall be made via ${paymentMethod}, Venmo.
     `;
   yPosition = await drawMultiLineText(
     page1,
@@ -330,7 +330,7 @@ export async function createPDF(data,signaturePad) {
   const signaturesText = `
   By signing below, the Parties agree to the terms and conditions outlined in this Agreement.
   
-  DJ:
+  DJ Ev aka:
   Name: ${djName}
   Signature: ____________________
   Date: ${date}
@@ -369,20 +369,22 @@ export async function createPDF(data,signaturePad) {
   });
   
   // Embed client's signature from signaturePad
-  const clientSignatureDataUrl = signaturePad.toDataURL(); // Get PNG data URL from signature pad
-  const clientSignatureImage = await pdfDoc.embedPng(clientSignatureDataUrl);
-  const clientSignatureDims = clientSignatureImage.scale(0.5); // Scale to 50% size
-  
-  // Calculate position for client's signature (second "Signature:" line)
-  const clientSignatureLineIndex = signatureIndices[1]; // Second "Signature:" is for client
-  const clientSignatureY = yPositionStart - clientSignatureLineIndex * lineHeight;
-  
-  page3.drawImage(clientSignatureImage, {
-    x: margin + 100, // Adjust x position as needed
-    y: clientSignatureY,
-    width: clientSignatureDims.width,
-    height: clientSignatureDims.height,
-  });
+  if (signaturePad) {
+    const clientSignatureDataUrl = signaturePad.toDataURL(); // Get PNG data URL from signature pad
+    const clientSignatureImage = await pdfDoc.embedPng(clientSignatureDataUrl);
+    const clientSignatureDims = clientSignatureImage.scale(0.5); // Scale to 50% size
+
+    // Calculate position for client's signature (second "Signature:" line)
+    const clientSignatureLineIndex = signatureIndices[1]; // Second "Signature:" is for client
+    const clientSignatureY = yPositionStart - clientSignatureLineIndex * lineHeight;
+
+    page3.drawImage(clientSignatureImage, {
+      x: margin + 100, // Adjust x position as needed
+      y: clientSignatureY,
+      width: clientSignatureDims.width,
+      height: clientSignatureDims.height,
+    });
+  }
   
   // Serialize the PDF to bytes and return
   const pdfBytes = await pdfDoc.save();
@@ -406,7 +408,7 @@ export function batchHide(items) {
     cur = i - 1;
     elm = document.getElementById(items[cur]);
     if (!elm) elm = document.getElementsByClassName(items[cur])[0];
-    if (elm.nodeName === "INPUT" || elm.nodeName === "SELECT") {
+    if (elm?.nodeName === "INPUT" || elm?.nodeName === "SELECT") {
       elm.required = false;
       elm.disabled = true;
       elm = document.getElementById(items[cur] + "_container");
@@ -416,7 +418,7 @@ export function batchHide(items) {
       elm.style.setProperty("opacity","0","important");
       continue;
     }
-    if (elm.nodeName === "BUTTON") {
+    if (elm?.nodeName === "BUTTON") {
       elm.disabled = true;
       elm.style.setProperty("display","none","important");
       elm.style.setProperty("visiblity","hidden","important");

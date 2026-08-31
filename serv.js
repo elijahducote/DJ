@@ -1,6 +1,7 @@
 // Utility
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { readdir, stat } from "node:fs/promises";
 import {
   wrapper,
   print,
@@ -49,15 +50,53 @@ app.post(
 );
 
 // Serve static files for non-/cdn/* paths
+let lastBuilt = null;
 app.use("*", async (c, next) => {
   if (isReserved(c.req.path)) {
-    await runCmd(
-      `esbuild "${publicDir}/script/*.js" --keep-names --drop:debugger --pure:console --tree-shaking=true --legal-comments=none --charset=utf8 --format=iife --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outdir="${publicDir}/src/js" && esbuild "${publicDir}/ravel.css" --loader:.css=css --loader:.ttf=file --tree-shaking=true --legal-comments=none --charset=utf8 --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outfile="${publicDir}/src/css/ravel.css"`
-    );
+    if (lastBuilt === null || await isBuildStale()) {
+      await runCmd(
+        `esbuild "${publicDir}/script/*.js" --keep-names --drop:debugger --pure:console --tree-shaking=true --legal-comments=none --charset=utf8 --format=iife --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outdir="${publicDir}/src/js" && esbuild "${publicDir}/ravel.css" --loader:.css=css --loader:.ttf=file --tree-shaking=true --legal-comments=none --charset=utf8 --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outfile="${publicDir}/src/css/ravel.css"`
+      );
+      lastBuilt = await newestSourceMtime();
+    }
     return await serveStatic({ root: "ntra", path:"index.html" })(c, next);
   }
   await next();
 });
+
+async function walk (dir, out = []) {
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) await walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+async function newestSourceMtime () {
+  const sources = [
+    ...(await walk(join(publicDir, "script"))),
+    ...(await walk(join(publicDir, "style"))),
+    join(publicDir, "ravel.css")
+  ];
+  let latest = 0;
+  for (const file of sources) {
+    try {
+      latest = Math.max(latest, (await stat(file)).mtimeMs);
+    } catch {}
+  }
+  return latest;
+}
+
+async function isBuildStale () {
+  return (await newestSourceMtime()) > lastBuilt;
+}
 
 function isReserved (path) {
   let i = routes.length;

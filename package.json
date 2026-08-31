@@ -4,7 +4,7 @@
   "main": "serv.js",
   "type": "module",
   "scripts": {
-    "build": "esbuild ./ntra/script/*.js --keep-names --drop:debugger --tree-shaking=true --legal-comments=none --charset=utf8 --format=iife --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outdir=./ntra/src/js/ && esbuild ./ntra/ravel.css --loader:.css=css --loader:.ttf=file --tree-shaking=true --legal-comments=none --charset=utf8 --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outfile=./ntra/src/css/ravel.css",
+    "build": "esbuild ./ntra/script/*.js --keep-names --drop:debugger --pure:console --tree-shaking=true --legal-comments=none --charset=utf8 --format=iife --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outdir=./ntra/src/js/ && esbuild ./ntra/ravel.css --loader:.css=css --loader:.ttf=file --tree-shaking=true --legal-comments=none --charset=utf8 --bundle --platform=browser --minify --target=chrome131,safari18.2,edge131,firefox133,opera115 --outfile=./ntra/src/css/ravel.css",
     "dev": "node -r dotenv/config serv.js"
   },
   "author": "",

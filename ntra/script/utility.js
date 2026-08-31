@@ -135,9 +135,9 @@ export function formatCurrency(input, blur) {
     // Remove any commas for proper parsing
     var parsed_val = input_val.replace(/,/g, "");
     var newVal = parseFloat(parsed_val);
-    var grossNew = calculateGrossAmount(newVal);
     
     if (blur === "blur") {
+        var grossNew = calculateGrossAmount(newVal);
         if (!oldGross || oldGross !== newVal) {
             input_val = grossNew.toString();
             oldGross = grossNew;

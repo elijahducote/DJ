@@ -3,16 +3,6 @@ import { RoundCarousel, RoundCarouselItem } from "round-carousel-component";
 import jsonObject from "../src/important.json";
 import {Heart} from "vanjs-feather";
 
-function getFontSizeInEm(element) {
-    const computedStyle = window.getComputedStyle(element);
-    const fontSizePx = parseFloat(computedStyle.fontSize);
-    const parentFontSizePx = parseFloat(window.getComputedStyle(element.parentElement).fontSize) || 16; // Default 16px if no parent
-
-    return fontSizePx; // Convert px to em
-}
-
-
-
 export default function Home () {
   let capcount = jsonObject.captions.length;
   if (capcount < 3) capcount = 4;
@@ -39,10 +29,24 @@ export default function Home () {
     nextButtonContent: "",
     prevButtonContent: ""
   });
-  
-  setInterval(function() {
-    slides.next();
-  },8000);
+
+  let intervalId = null;
+  function advance() { slides.next(); }
+  function startAuto() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(advance, 8000);
+  }
+  function stopAuto() {
+    if (intervalId === null) return;
+    clearInterval(intervalId);
+    intervalId = null;
+  }
+
+  startAuto();
+  window.addEventListener("page:shown", (e) => {
+    if (e.detail === "home") startAuto();
+    else stopAuto();
+  });
 
   cta.addEventListener("click",function() {
     history.pushState({ page: 'booking' }, "Booking", "/booking");

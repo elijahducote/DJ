@@ -6,9 +6,9 @@
     border-radius: var(--formsjs-border-radius);
     border: 0;
     cursor: pointer;
-    height: 3rem;
+    height: 3em;
     padding: 0;
-    width: 3rem;
+    width: 3em;
 }
 
 .form-error .form-input-color{

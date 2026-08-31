@@ -8,6 +8,7 @@ import Router from "universal-router";
 const wrapper = document.getElementsByClassName("wrapper"),
 app = wrapper[0],
 siteHeader = Header(wrapper),
+scrollContainer = document.getElementsByClassName("container")[3],
 pages = {
   home: document.getElementById("home"),
   booking: document.getElementById("booking"),
@@ -47,7 +48,6 @@ blurryLoader = new BlurryImageLoad();
 window.isNavigating = false;
 window.docState = new Event("popstate");
 window.docContact = new Event("click");
-window.docLoad = new Event("load");
 
 var lastVisited = window.location.pathname.substring(1) || "home",
 hasBrowsedMostContent = false,
@@ -108,7 +108,7 @@ async function getRoute (name) {
 function locate() {
   if (window.isNavigating) return;
   window.isNavigating = true;
-  updateNavIcons();
+  updateNavIcons(window.location.pathname.substring(1) || "home");
   router.resolve(window.location.pathname.substring(1) || "/").then(page => {
     const path = window.location.pathname.substring(1) || "home";
     if (document.getElementById(path).childElementCount === 0) van.add(document.getElementById(path), page);
@@ -141,9 +141,9 @@ function locate() {
         wrapper[1].firstElementChild.style.opacity = "1.0";
         wrapper[2].firstElementChild.style.opacity = "1.0";
         wrapper[3].firstElementChild.style.opacity = "1.0";
-        window.dispatchEvent(window.docLoad);
+        window.dispatchEvent(new CustomEvent("page:shown", { detail: path }));
         window.isNavigating = false;
-        document.getElementsByClassName("container")[3].scrollTo(
+        scrollContainer.scrollTo(
         {
             top: 0,
             behavior: "smooth"
@@ -152,7 +152,6 @@ function locate() {
       blurryLoader.load();
     },{once:true});
     
-    console.log(elm);
     //van.add(document.getElementById("home"), page);
   });
 }
@@ -201,8 +200,8 @@ async function fadeMenu(valU) {
   }
 }
 
-document.getElementsByClassName("container")[3].addEventListener("scrollend", throttle(function() {
-  const elm = document.getElementsByClassName("container")[3];
+scrollContainer.addEventListener("scrollend", throttle(function() {
+  const elm = scrollContainer;
   let height = elm.scrollTop / (elm.scrollHeight - elm.clientHeight);
 
   if (!transitionStage[0] && !transitionStage[1] && !transitionStage[2]) fadeMenu(Math.min(Math.max(0,1-height),1));

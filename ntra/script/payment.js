@@ -27,7 +27,8 @@ dayjs.extend(customParseFormat);
 dayjs.tz.setDefault("America/Chicago");
 
 
-let signaturePad;
+let signaturePad,
+sizeSignatureCanvas;
 
 const stripe = Stripe("pk_live_51PVFAM07xQtIlHl5nneheqyHshNmnrBOzRIgxXQs6GYp7cmtOWsgQnRlQYwUFez0teYb8OYUlIKi91XLMvEm4gts00iISFGmfg");
 
@@ -113,7 +114,7 @@ async function makePDF() {
 
   const formatted = parseFloat(payform.elements["stripe-amount"].value.substring(bal*4).split(",").join("")),
   pdfBytes = await createPDF({
-    date: dayjs().utc().tz("America/Chicago").format("MM-DD-YYYY"),
+    date: dayjs().utc().tz("America/Chicago").format("MMMM D, YYYY [at] h:mm A [UTC]"),
     djName: "Evan Ducote",
     clientName: payform.elements["givenname"].value || "[REDACTED]",
     eventDate: date, 
@@ -158,7 +159,9 @@ export default function Payment() {
           id: "contract-toggle",
           type:"checkbox",
           label: "Contract?",
-          toggle: true
+          toggle: true,
+          default: true,
+          debounce: 1000
           //className:"pure-checkbox"
         },
         {
@@ -179,11 +182,27 @@ export default function Payment() {
         },
         {
           id: "eventtype",
-          type:"text",
-          name:"eventtype",
+          type:"select",
+          name: "eventtype",
           label: "Type of Event",
-          placeholder: "Ex: Jennifer’s 50th Bday Party",
-          required: true
+          enhance: true,
+          multiple: false,
+          required: true,
+          default: "General",
+          options: {
+            plugins: ["remove_button","checkbox_options"]
+          },
+          placeholder: "Choose from the selection.",
+          optionsList: [
+            {
+              value: "General",
+              label: "General",
+            },
+            {
+              value: "Wedding",
+              label: "Wedding",
+            }
+          ],
         },
         {
           id: "placeof",
@@ -244,7 +263,7 @@ export default function Payment() {
         {
           id: "preview-button",
           type: "button",
-          template: "View Agreement",
+          template: "See Contract",
           buttonType: "button",
           className: "pure-button-primary pure-button",
         },
@@ -267,8 +286,11 @@ export default function Payment() {
 
 
 
-    window.addEventListener("load", function () {
-      batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
+    let wired = false;
+    window.addEventListener("page:shown", function (e) {
+      if (e.detail !== "payment" || wired) return;
+      wired = true;
+      //batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
       
 
       document.getElementById("payment-submit").disabled = 
@@ -287,7 +309,7 @@ export default function Payment() {
       van.add(document.getElementById("pdf-viewer"),pdfviewer);
 
       document.getElementById("clear-button").addEventListener("click", async () => {
-        signaturePad.clear();
+        if (signaturePad) signaturePad.clear();
       });
       
       document.getElementById("preview-button").addEventListener("click", async () => {
@@ -306,13 +328,12 @@ export default function Payment() {
             formatCurrency(this, "blur");
       });
 
-      van.add(form.children[form.children.length - 3],htm(undefined,"br"));
-      van.add(form.children[form.children.length - 4],captcha);
       van.add(form.children[form.children.length - 2],htm(undefined,"div",{id:"payment-message"}));      
       van.add(form.children[form.children.length-2],htm(undefined,"br"));
 
       van.add(form,pay);
       form.insertBefore(pay,document.getElementById("payment-submit").parentNode);
+      form.insertBefore(captcha,document.getElementById("payment-submit").parentNode);
       paymentElement.mount(pay);
       
       paymentElement.on("ready", () => {
@@ -323,7 +344,7 @@ export default function Payment() {
       });
 
 
-      batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
+      //batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
       
       document.getElementById("payment-form").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -339,7 +360,7 @@ export default function Payment() {
         submitBtn.disabled = true;
         
         
-
+      
         if (document.getElementById("contract-toggle").checked) {
           const inputData = new FormData(document.getElementById("payment-form")),
           file = new File([await makePDF()], "contract.pdf", {type:"application/pdf"});
@@ -421,30 +442,42 @@ export default function Payment() {
         if (confirmError) statusMsg.textContent = confirmError;*/
         handleServerResponse(msg,stripe);
       });
-    },{once:true});
+    });
 
 
     paymentForm.addEventListener("change",async()=>{
-      if (document.getElementById("contract-toggle").checked) {
+      if (document.getElementById("contract-toggle")?.checked) {
 
         batchShow(["givenname","eventtype","placeof","location", "datentime","hoursoptions","preview-button","clear-button"]);
 
         if (document.getElementById("signature")) {
           batchShow(["signature","signature-label"]);
+          if (sizeSignatureCanvas) sizeSignatureCanvas();
           return;
         }
         const payment = document.getElementById("payment-form"),
         canvas = htm(undefined, "canvas", {id:"signature"}),
-        label = htm("Signature","p",{class:"form-field-label signature-label"});
-  
-        van.add(payment.children[payment.children.length-4],label);
-        van.add(payment.children[payment.children.length-4],canvas);
+        label = htm("Signature","p",{class:"form-field-label signature-label"}),
+        signatureBox = document.getElementById("clear-button_container") || payment.children[payment.children.length-4],
+        clearButton = document.getElementById("clear-button"),
+        previewBtn = document.getElementById("preview-button");
+
+        if (clearButton) {
+          signatureBox.insertBefore(label, clearButton);
+          signatureBox.insertBefore(canvas, clearButton);
+          if (previewBtn) {
+            const actions = htm(undefined,"div",{class:"signature-actions"});
+            signatureBox.insertBefore(actions, clearButton);
+            van.add(actions, previewBtn);
+            van.add(actions, clearButton);
+          }
+        } else {
+          van.add(signatureBox,label);
+          van.add(signatureBox,canvas);
+        }
 
         canvas.style.width = "12em";
         canvas.style.height = "4em";
-        const canvasSize = canvas.getBoundingClientRect();
-        canvas.width = canvasSize.width;
-        canvas.height = canvasSize.height;
         signaturePad = new SignaturePad(canvas,{
           penColor: "#000",
           backgroundColor: "rgba(0,0,0,0)",
@@ -452,18 +485,34 @@ export default function Payment() {
           minWidth: 1,
           maxWidth: 1.875,
           minDistance: 1.5
-        });  
+        });
+
+        sizeSignatureCanvas = () => {
+          if (!canvas || !signaturePad) return;
+          const size = canvas.getBoundingClientRect();
+          if (!size.width || !size.height) {
+            requestAnimationFrame(sizeSignatureCanvas);
+            return;
+          }
+          const ratio = Math.max(window.devicePixelRatio || 1, 1),
+          targetWidth = Math.round(size.width * ratio),
+          targetHeight = Math.round(size.height * ratio);
+          if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            canvas.getContext("2d").setTransform(ratio,0,0,ratio,0,0);
+            signaturePad.clear();
+          }
+        };
+
+        window.addEventListener("resize", sizeSignatureCanvas);
+        sizeSignatureCanvas();
       } else batchHide(["givenname","eventtype","placeof","location", "datentime","hoursoptions","preview-button","signature","signature-label","clear-button"]);
-      /*function resizeCanvas() {
-        ratio = Math.max(window.devicePixelRatio || 1, 1);
-        canvas.width = canvas.offsetWidth * ratio;
-        canvas.height = canvas.offsetHeight * ratio;
-        canvas.getContext("2d").scale(ratio, ratio);
-        signaturePad.clear(); // otherwise isEmpty() might return incorrect value
-      }
-                
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();*/
+    });
+    window.addEventListener("page:shown", function (e) {
+      if (e.detail !== "payment") return;
+      paymentForm.dispatchEvent(new Event('change', { bubbles: true }));
+      if (document.getElementById("signature") && sizeSignatureCanvas) sizeSignatureCanvas();
     });
     return paymentForm;
 }

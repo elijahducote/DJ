@@ -4,15 +4,15 @@
     border-color: transparent;
 }
 
-.ts-dropdown, .ts-control, .ts-control input{
-    color: currentColor;
+.ts-control, .ts-control input{
+    color: #FFF;
 }
 
 .ts-control, .ts-wrapper.single.input-active .ts-control, .full .ts-control{
-    background: transparent;
+    background: #000;
     border-radius: var(--formsjs-border-radius);
 }
-  
+
 .form-error .ts-control{
     border-color: var(--formsjs-error-color) !important;
 }
@@ -22,16 +22,135 @@
 }
 
 .ts-wrapper .ts-control, .ts-wrapper .ts-control {
-    padding-right: 1.5rem;
+    padding-right: 1.5em;
     background-repeat: no-repeat;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewbox='0 0 20 20'%3e%3cpath stroke='%235C6B8A' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-    background-position: right .5rem center;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewbox='0 0 20 20'%3e%3cpath stroke='%230FFFDB' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right .5em center;
     background-size: 1.5em 1.5em;
     print-color-adjust: exact;
 }
 
 .ts-dropdown{
-    background-color: var(--formsjs-background-color);
-    color: currentColor;
-    border: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background-color: #000;
+    color: #FFF;
+    border: .125em solid #FFF;
+    border-top: none;
+    border-radius: 0 0 var(--formsjs-border-radius) var(--formsjs-border-radius);
+    box-sizing: border-box;
+    box-shadow: rgba(0, 0, 0, 0.7) 0 .125em .125em 0, rgba(0, 0, 0, 0.2) 0em 0.2667em 0.4333em 0em;
+}
+
+.ts-dropdown [data-selectable],
+.ts-dropdown .option,
+.ts-dropdown .optgroup-header,
+.ts-dropdown .no-results,
+.ts-dropdown .create,
+.ts-dropdown .active{
+    background-color: #363636;
+    color: #000;
+}
+
+.ts-dropdown .option{
+    opacity: 1;
+    cursor: pointer;
+}
+
+.ts-dropdown [data-selectable].option.active{
+    background-color: var(--formsjs-primary-color);
+    color: #FFD700;
+    cursor: pointer;
+}
+
+.ts-dropdown .optgroup-header{
+    opacity: .6;
+    font-weight: 700;
+    cursor: default;
+}
+
+.ts-dropdown [data-selectable] .highlight{
+    background: var(--formsjs-primary-color);
+    color: #000;
+    border-radius: var(--formsjs-border-radius);
+}
+
+.ts-dropdown .create{
+    cursor: pointer;
+    opacity: 1;
+}
+
+.ts-dropdown .create.active{
+    background-color: var(--formsjs-primary-color);
+    color: #000;
+}
+
+.ts-dropdown .no-results{
+    cursor: default;
+    opacity: .6;
+}
+
+.ts-dropdown .spinner{
+    border-color: #FFF transparent #FFF transparent;
+}
+
+.ts-dropdown.single{
+    font-size: 0.75em;
+}
+
+.ts-dropdown [data-selectable].option{
+    text-align: center;
+}
+
+.ts-dropdown [data-selectable].option input[type="checkbox"],
+.ts-dropdown [data-selectable].option .checkbox{
+    width: 0.75em;
+    height: 0.75em;
+    align-self: center;
+    margin-right: 0.5em;
+    accent-color: #FFF;
+    background: #000;
+    color: #000;
+}
+
+.ts-dropdown-content{
+    max-height: 200px;
+    overflow: hidden auto;
+    scroll-behavior: smooth;
+}
+
+.ts-wrapper.single .ts-control>div{
+    color: #000;
+}
+
+.ts-wrapper.single .ts-control{
+    align-items: center;
+}
+
+.ts-wrapper.single .ts-control > div,
+.ts-wrapper.single .ts-control > input{
+    line-height: inherit;
+    vertical-align: middle;
+    align-self: center;
+}
+
+.has-items .ts-control>input{
+    width: 100%;
+}
+
+.ts-wrapper.multi .ts-control > input{
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ts-wrapper.multi .ts-control > input::placeholder{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
