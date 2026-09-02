@@ -146,12 +146,17 @@ export async function createPDF(data,signaturePad) {
     lineHeight
   );
   
+  // Compute payment due date: 3 days before the event
+  const paymentDueDateStr = (eventDate && typeof eventDate.format === "function")
+    ? eventDate.subtract(3, "day").format("MMMM D, YYYY")
+    : dueDate;
+
   // Section 3: Compensation
   const compensationText = `
   3. Compensation
   - Total Fee: The total fee for the DJ's services is ${totalFee} USD.
   - Retainer: A non-refundable retainer of 50% of the total fee, amounting to ${retainerAmount} USD, is due upon signing this Agreement to secure the DJ's services for the event date.
-  - Balance: The remaining balance of ${balanceAmount} USD is due ${dueDate}.
+  - Balance: The remaining balance of ${balanceAmount} USD is due ${paymentDueDateStr}, which is three (3) days prior to the event date, unless otherwise agreed upon in writing.
   - Payment Method: Payments shall be made via ${paymentMethod}, Venmo.
     `;
   yPosition = await drawMultiLineText(
@@ -372,7 +377,17 @@ export async function createPDF(data,signaturePad) {
   if (signaturePad) {
     const clientSignatureDataUrl = signaturePad.toDataURL(); // Get PNG data URL from signature pad
     const clientSignatureImage = await pdfDoc.embedPng(clientSignatureDataUrl);
-    const clientSignatureDims = clientSignatureImage.scale(0.5); // Scale to 50% size
+
+    // Draw at a FIXED size so browser zoom / devicePixelRatio never changes the output.
+    const clientSigMaxW = 120, // fixed target width in points
+    clientSigMaxH = 45;        // fixed target height in points
+    const clientAr = clientSignatureImage.width / clientSignatureImage.height || 3;
+    let clientSigW = clientSigMaxW,
+    clientSigH = clientSigMaxW / clientAr;
+    if (clientSigH > clientSigMaxH) {
+      clientSigH = clientSigMaxH;
+      clientSigW = clientSigMaxH * clientAr;
+    }
 
     // Calculate position for client's signature (second "Signature:" line)
     const clientSignatureLineIndex = signatureIndices[1]; // Second "Signature:" is for client
@@ -381,8 +396,8 @@ export async function createPDF(data,signaturePad) {
     page3.drawImage(clientSignatureImage, {
       x: margin + 100, // Adjust x position as needed
       y: clientSignatureY,
-      width: clientSignatureDims.width,
-      height: clientSignatureDims.height,
+      width: clientSigW,
+      height: clientSigH,
     });
   }
   
