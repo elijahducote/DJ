@@ -7,7 +7,7 @@ import { handleServerResponse } from "./utility.js";
 import { v4 as uuid } from "@lukeed/uuid";
 import axios from "axios";
 
-// Forms 
+// Forms
 import { Form } from "@forms.js/core";
 import { formatCurrency } from "./utility.js";
 import "@hcaptcha/vanilla-hcaptcha";
@@ -117,8 +117,8 @@ async function makePDF() {
     date: dayjs().utc().tz("America/Chicago").format("MMMM D, YYYY [at] h:mm A [UTC]"),
     djName: "Evan Ducote",
     clientName: payform.elements["givenname"].value || "[REDACTED]",
-    eventDate: date, 
-    startTime: when.format("h:mm A"), 
+    eventDate: date,
+    startTime: when.format("h:mm A"),
     endTime: when.add(parseFloat(payform.elements["hoursoptions"].value || "0"), "hour").format("h:mm A"),
     venueName: payform.elements["placeof"].value || "N/A",
     venueAddress: payform.elements["location"].value || "N/A",
@@ -142,7 +142,7 @@ export default function Payment() {
   window.rqid = false;
   const captcha = htm(undefined,"h-captcha",{"auto-render":"true","id":"captcha","site-key":"e2480948-c1cc-4f46-ac56-81ea236a50c8","size":"compact","tabindex":"0","theme":"dark"}),
   paymentForm = htm(undefined, "div");
-  
+
   captcha.addEventListener("verified", function (e) {
     window.rqid = e.token;
     document.getElementById("payment-submit").disabled = false;
@@ -178,6 +178,14 @@ export default function Payment() {
           name:"givenname",
           label: "Legal Name or Entity",
           placeholder: "Your Name or Company Name",
+          required: true
+        },
+        {
+          id: "email",
+          type:"email",
+          name:"email",
+          label: "Email",
+          placeholder: "Username@Website.Ext",
           required: true
         },
         {
@@ -291,13 +299,13 @@ export default function Payment() {
       if (e.detail !== "payment" || wired) return;
       wired = true;
       //batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
-      
 
-      document.getElementById("payment-submit").disabled = 
+
+      document.getElementById("payment-submit").disabled =
       true;
-      
-      
-      
+
+
+
       const form = document.getElementById("payment-form"),
       pay = htm(undefined,"div",{id:"payment-element"}),
       currency = document.getElementById("stripe-amount"),
@@ -311,7 +319,7 @@ export default function Payment() {
       document.getElementById("clear-button").addEventListener("click", async () => {
         if (signaturePad) signaturePad.clear();
       });
-      
+
       document.getElementById("preview-button").addEventListener("click", async () => {
         document.getElementById("pdf-frame").src = URL.createObjectURL(await makePDF());
         document.getElementById("pdf-modal").style.display = "block";
@@ -319,7 +327,7 @@ export default function Payment() {
       document.getElementById("close-pdf").addEventListener("click", closePDFModal);
       //currency.setAttribute("pattern","^US\$ \d{1,3}(,\d{3})*(\.\d+)?$");
       currency.setAttribute("autofocus","");
-      
+
 
       currency.addEventListener("keyup", function() {
             formatCurrency(this);
@@ -328,14 +336,14 @@ export default function Payment() {
             formatCurrency(this, "blur");
       });
 
-      van.add(form.children[form.children.length - 2],htm(undefined,"div",{id:"payment-message"}));      
+      van.add(form.children[form.children.length - 2],htm(undefined,"div",{id:"payment-message"}));
       van.add(form.children[form.children.length-2],htm(undefined,"br"));
 
       van.add(form,pay);
       form.insertBefore(pay,document.getElementById("payment-submit").parentNode);
       form.insertBefore(captcha,document.getElementById("payment-submit").parentNode);
       paymentElement.mount(pay);
-      
+
       paymentElement.on("ready", () => {
         window.scrollTo({
           top: 0,
@@ -345,22 +353,22 @@ export default function Payment() {
 
 
       //batchHide(["givenname","eventtype","placeof","location","datentime","hoursoptions","preview-button","clear-button"]);
-      
+
       document.getElementById("payment-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         // elements on the page
         paymentfillout.validate();
         if (!window.rqid && !paymentfillout.isValid()) return;
-        
+
         const money = document.getElementById("stripe-amount").value,
         submitBtn = document.getElementById("payment-submit"),
         statusMsg = document.getElementById("payment-message");
-        
+
         statusMsg.textContent = "Processing payment... Please wait.";
         submitBtn.disabled = true;
-        
-        
-      
+
+
+
         if (document.getElementById("contract-toggle").checked) {
           const inputData = new FormData(document.getElementById("payment-form")),
           file = new File([await makePDF()], "contract.pdf", {type:"application/pdf"});
@@ -371,22 +379,22 @@ export default function Payment() {
             body: inputData
           });
         }
-        
+
         let bal = money.indexOf("US$ ");
         if (!bal) ++bal;
         const formatted = money.substring(bal*4).split(",").join(""),
         amount = Math.round((parseFloat(formatted) * 100));
-        
-        
-        
+
+
+
         const {selectedPaymentMethod: payment_method, error: submitError} = await elements.submit();
-        
+
         if (submitError) {
          statusMsg.textContent = submitError.message;
          submitBtn.disabled = false;
          return;
         }
-        
+
         const {confirmationToken: {id: confirmation_token}, error: tokenError} = await stripe.createConfirmationToken({
           elements,
           params: {
@@ -396,18 +404,18 @@ export default function Payment() {
         {
           idempotencyKey
         });
-        
+
         /*if (confirmation_token && hasMadeTransaction) return;
         else if (confirmation_token) {
           hasMadeTransaction = true;
         }*/
-        
-        
+
+
         if (tokenError) {
           statusMsg.textContent = tokenError;
           return;
         }
-        
+
         const intent_data = {
             amount,
             confirmation_token,
@@ -423,13 +431,13 @@ export default function Payment() {
           },
           //responseType: "json"
         });
-        
+
         if (status !== "succeeded") {
           idempotencyKey = uuid();
           idempotencyKey2 = uuid();
           idempotencyKey3 = uuid();
         }
-        
+
         /*const {error: {message: confirmError}} = await stripe.confirmPayment({
           elements: elements,
           clientSecret,
@@ -438,7 +446,7 @@ export default function Payment() {
             return_url: "https://example.com"
           }
         });
-      
+
         if (confirmError) statusMsg.textContent = confirmError;*/
         handleServerResponse(msg,stripe);
       });
