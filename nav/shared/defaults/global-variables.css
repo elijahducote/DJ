@@ -1,0 +1,11 @@
+:root {
+  font-size: 1px;
+  font-family: "Brisa Sans", Helvetica, Arial, sans-serif !important;
+
+  --djev-cyan: #0FFFDB;
+  --djev-black: #000;
+  --djev-white: #FFF;
+  --djev-shadow-text: rgba(0, 0, 0, 0.9) 0 0.2em 0.15em,
+                      rgba(0, 0, 0, 0.7) 0 0.4em 0.65em,
+                      rgba(0, 0, 0, 0.7) 0 0.9em 1.15em;
+}

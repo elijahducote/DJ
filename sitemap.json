@@ -1,0 +1,118 @@
+{
+  "paths": [
+    "home",
+    "booking",
+    "playlists",
+    "requests",
+    "subscribe",
+    "payment",
+    "shop"
+  ],
+  "home": {
+    "title": "EV MUSIC",
+    "wrapper": {
+      "id": "home",
+      "style": "margin: 7.5em 0 0"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "DJ Ev is a Houston-based electronic music artist weaving lo-fi, chillwave, downtempo, jazz, dream pop, ambient, and electronica into immersive soundscapes."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/home/main.css",
+      "/src/shared/script/index.js",
+      "/src/home/script/index.js"
+    ]
+  },
+  "booking": {
+    "title": "Booking - DJ Ev",
+    "wrapper": {
+      "id": "booking",
+      "style": "margin: 7.5em 0 0;padding:2em"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "Book DJ Ev for your next event in Houston and beyond."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/booking/main.css",
+      "https://cdn.jsdelivr.net/npm/filepond/dist/filepond.min.js",
+      "/src/shared/script/index.js",
+      "/src/booking/script/index.js"
+    ]
+  },
+  "playlists": {
+    "title": "Playlists - DJ Ev",
+    "wrapper": {
+      "id": "playlists",
+      "style": "margin: 7.5em 0 0"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "Listen to DJ Ev's SoundCloud playlists: Lo-Fi, Funk, Open Format, Alternative, and Pop."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/playlists/main.css",
+      "/src/shared/script/index.js"
+    ]
+  },
+  "requests": {
+    "title": "Song Requests - DJ Ev",
+    "wrapper": {
+      "id": "requests",
+      "style": "margin: 7.5em 0 0;padding:1.5em"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "Request a song for your next DJ Ev set."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/requests/main.css",
+      "/src/shared/script/index.js",
+      "/src/requests/script/index.js"
+    ]
+  },
+  "subscribe": {
+    "title": "Subscribe - DJ Ev",
+    "wrapper": {
+      "id": "subscribe",
+      "style": "margin: 7.5em 0 0;padding:2em"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "Subscribe to DJ Ev's mailing list."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/subscribe/main.css",
+      "/src/shared/script/index.js",
+      "/src/subscribe/script/index.js"
+    ]
+  },
+  "payment": {
+    "title": "Payment - DJ Ev",
+    "wrapper": {
+      "id": "payment",
+      "style": "margin: 7.5em 0 0;padding:2em"
+    },
+    "metadata": [
+      ["viewport", "width=device-width,initial-scale=1.0"],
+      ["description", "Pay your DJ Ev retainer and review your performance agreement."],
+      "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css",
+      "/src/shared/index.css",
+      "/src/payment/main.css",
+      "https://js.stripe.com/acacia/stripe.js",
+      "/src/shared/script/index.js",
+      "/src/payment/script/index.js"
+    ]
+  },
+  "shop": {
+    "raw": true,
+    "title": "EvWave Shop"
+  }
+}

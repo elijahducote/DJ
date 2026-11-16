@@ -1,0 +1,10 @@
+html {
+    --formsjs-primary-color: #5CC8AA;
+    --formsjs-primary-focus-color: #4FB394;
+    --formsjs-error-color: rgb(178,34,34);
+    --formsjs-disabled-color: rgb(97, 97, 97);
+    --formsjs-disabled-focus-color: rgb(150, 150, 150);
+    --formsjs-background-color: #000;
+    --formsjs-border-radius: .125em;
+    --formsjs-border-width: 0;
+}

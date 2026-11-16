@@ -1,0 +1,55 @@
+div.top-nav {
+  display:none !important;
+}
+h2.nav-top-section{
+  display:inline;
+}
+h2.nav-top-section img.letter-icon {
+  right: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  margin-left:0.625em;
+}
+
+div#menu {
+  display:inline;
+  line-height:0px;
+  font-size:1.375em;
+}
+img.letter-icon {
+  width:1.375em;
+  height:1.375em;
+  transition: opacity 0.56s ease-in, filter 0.56s ease-in;
+}
+h2.nav-top-section {
+  transition: color 0.56s ease-in;
+}
+
+.newmedia {
+  transition: opacity 0.56s ease-in;
+  opacity:0;
+  z-index:-1;
+  width:0;
+  height:0;
+  margin-right:2em;
+}
+.social-instagram, .social-youtube, .social-linktree {
+  position:fixed;
+  z-index:5;
+  top:0.5em;
+  right:3.125em;
+}
+.instagram-link {
+  z-index:5 !important;
+  width:2em;
+  height:fit-content;
+  background:transparent !important;
+  left:4.6625em;
+  margin-bottom:0.375em;
+  text-decoration:none;
+  position:absolute;
+  padding:0px;
+  border:none;
+  opacity:0;
+  border-radius:2em;
+}

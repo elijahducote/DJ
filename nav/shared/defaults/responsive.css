@@ -1,0 +1,98 @@
+/* Extra Small */
+@media screen and (max-height:869.9033203125px) and (min-width:404.953125px) {
+div.container {
+font-size:20rem !important;
+}
+#captcha {
+transform:scale(1.25);
+}
+main.menu {
+  display:inline-block !important;
+}
+div.top-nav {
+  display:none !important;
+}
+}
+
+/* Small */
+@media screen and (max-height:942px) and (min-width:555.1875px) {
+div.container {
+font-size:20rem !important;
+}
+#captcha {
+transform:scale(1.25);
+}
+main.menu {
+  display:inline-block !important;
+}
+div.top-nav {
+  display:none !important;
+}
+}
+
+/* Medium */
+@media screen and (max-height:1152px) and (min-width:772px) {
+div.container {
+font-size:30rem !important;
+}
+#captcha {
+transform:scale(1.5);
+}
+main.menu {
+  display:none !important;
+}
+#menu {
+  font-size: 1em !important;
+}
+div.top-nav {
+  display:inline !important;
+}
+}
+
+/* Large */
+@media screen and (min-height:805.25px) and (min-width:992px) {
+div.container {
+font-size:30rem !important;
+}
+#captcha {
+transform:scale(1.5);
+}
+main.menu {
+  display:none !important;
+}
+div.top-nav {
+  display:inline !important;
+}
+}
+
+/* Extra Large */
+@media screen and (max-width:1390.5px) and (min-height:825.625px) {
+div.container {
+font-size:40rem !important;
+}
+#captcha {
+transform:scale(1.75);
+}
+main.menu {
+  display:none !important;
+}
+div.top-nav {
+  display:inline !important;
+}
+}
+
+/* Extra Extra Large */
+@media screen and (min-width:1930px) and (min-height:1113.75px) {
+div.container {
+font-size:60rem !important;
+}
+#captcha {
+transform:scale(2);
+}
+main.menu {
+  display:none !important;
+}
+div.top-nav {
+  display:inline !important;
+}
+}

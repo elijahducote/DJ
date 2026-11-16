@@ -1,0 +1,120 @@
+div.header-img {
+  top:0.75em;
+  width:92.5vw;
+  background: rgba( 35, 35, 35, 0.85 );
+  box-shadow: 0 0.2em 0.5em 0 rgba( 31, 38, 135, 0.57 );
+  backdrop-filter: blur( 9px );
+  -webkit-backdrop-filter: blur( 9px );
+  border: .26em solid rgba( 255, 255, 255, 0.18 );
+  border-radius:1.314em;
+  position: fixed;
+  z-index:5;
+  opacity:0.0;
+  transition: opacity 0.56s ease-in;
+}
+div.header-img img {
+  padding:.25em;
+  position: relative;
+  max-height:1.75em;
+  padding-top:.75em;
+  margin-right: 2em;
+}
+
+main.menu {
+  display:inline-block;
+  margin-left:15%;
+  bottom:.125em;
+  position:relative;
+}
+svg.icon {
+  width:2.5em !important;
+  height:auto;
+  stroke-width:.065em;
+  z-index:6;
+  transition: opacity 0.56s ease-in-out;
+  filter: drop-shadow(0.125em 0.125em 0.5em rgba(0, 0, 0, 1));
+}
+main svg#drawer {
+  transition: transform 0.56s ease-in-out;
+}
+main svg#drawer:hover {
+  transform: rotate(3.14rad);
+}
+
+.aloft {
+  animation: pointUp 1.28s ease-out infinite;
+  animation-play-state: running !important;
+  opacity:1 !important;
+  transition:none !important;
+}
+.aloft:hover {
+  transform:none !important;
+}
+
+.aloft-b {
+  animation-play-state: paused !important;
+  transition:none !important;
+}
+.aloft-b:hover {
+  animation-play-state: paused !important;
+  transform:none !important;
+}
+
+svg#instagram {
+  right:2.5em;
+  top:4.375em;
+  padding:0px;
+  position:relative;
+  z-index:6;
+}
+svg#instagram:hover, svg#youtube:hover, svg#linktree:hover {
+  animation: enlarge 0.56s ease-in alternate both 2;
+}
+svg#youtube {
+  fill:url("#gradi-yt") !important;
+  top:4.375em;
+  padding:0px;
+  position:relative;
+}
+svg#linktree {
+  fill:url("#gradi-lnk") !important;
+  top:4.375em;
+  width:2.5em;
+  left:2.5em;
+  padding:0px;
+  position:relative;
+}
+
+main.loader {
+  position: relative;
+  z-index: 5;
+}
+main svg.spinner {
+  animation: rt ease-in-out 0.56s infinite paused;
+  z-index: 5;
+  position:relative;
+  top:4.375em;
+  width:2.5em;
+}
+main.loader svg.spinner {
+  animation-play-state: running;
+}
+.fadeAway {
+  animation: fadeout ease-out 0.56s 1 paused;
+  position:relative;
+  top:4.375em;
+  width:2.5em;
+}
+
+div#nav-ux {
+  background:rgba(0,0,0,.4) !important;
+  backdrop-filter: blur(0.375em);
+  transition: opacity 0.56s ease-in;
+  display:none;
+  opacity:0;
+  visibility:hidden;
+}
+img.exit-icon {
+  width:2.25em;
+  height:2.25em;
+}
