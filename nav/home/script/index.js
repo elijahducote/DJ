@@ -11,7 +11,7 @@ if (node) {
     .fill("")
     .map((_, index) => ({
       alt: "",
-      image: `/cdn/media/flyers/${index}.png`,
+      image: `/cdn/media/flyers/${index}.jpg`,
       content: decodeURI(captions.captions[index])
     }));
 
